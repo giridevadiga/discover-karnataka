@@ -2069,6 +2069,36 @@ document.addEventListener("click", (e) => {
   });
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>
+  @keyframes kaWave {
+    0%   { transform: perspective(140px) rotateY(0deg) skewY(0deg); }
+    25%  { transform: perspective(140px) rotateY(18deg) skewY(-5deg); }
+    50%  { transform: perspective(140px) rotateY(-12deg) skewY(4deg); }
+    75%  { transform: perspective(140px) rotateY(14deg) skewY(-4deg); }
+    100% { transform: perspective(140px) rotateY(0deg) skewY(0deg); }
+  }
+
+  .ka-waving-auto {
+    display: inline-block !important;
+    transform-origin: left center !important;
+    animation: kaWave 1.5s ease-in-out infinite !important;
+    will-change: transform;
+  }
+</style>
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    // Look inside the header/navbar and hero title for the element right before "Discover"
+    const containers = document.querySelectorAll("header a, header .logo, header div, .hero h1, h1");
+    containers.forEach((el) => {
+      if (!el.textContent.includes("Discover")) return;
+      const flag = el.querySelector("span, div, svg, img");
+      if (flag && !flag.textContent.trim().includes("Discover")) {
+        flag.classList.add("ka-waving-auto");
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
