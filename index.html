@@ -851,10 +851,56 @@
   font-weight: 600;
   font-size: 0.92rem;
 }
+/* Language Toggle Button */
+.lang-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1500;
+  display: inline-flex;
+  background: #23303d;
+  border: 2px solid #f5c542;
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.lang-toggle button {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-toggle button.active {
+  background: #f5c542;
+  color: #1f2937;
+}
+
+/* Hide default Google Translate toolbar/banner */
+#google_translate_element,
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.goog-te-gadget-icon,
+.skiptranslate > iframe {
+  display: none !important;
+}
+body {
+  top: 0px !important;
+}
 
   </style>
 </head>
 <body>
+  <div class="lang-toggle notranslate" aria-label="Language switcher">
+  <button id="btn-en" class="active" onclick="setLanguage('en')">EN</button>
+  <button id="btn-kn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+</div>
+<div id="google_translate_element"></div>
+
   <div class="flag-stripe"></div>
 
   <header>
@@ -1934,5 +1980,51 @@ document.addEventListener("click", (e) => {
 });
 
   </script>
+  <script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: "en",
+      includedLanguages: "en,kn",
+      autoDisplay: false
+    }, "google_translate_element");
+  }
+
+  function updateLangButtons(lang) {
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.getElementById("btn-kn").classList.toggle("active", lang === "kn");
+  }
+
+  function setLanguage(lang) {
+    localStorage.setItem("site_lang", lang);
+    updateLangButtons(lang);
+
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+      if (lang === "en") {
+        // Clear cookie and reload cleanly back to original English text
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname;
+        location.reload();
+      }
+      return;
+    }
+
+    // Fallback if widget is still loading
+    const target = lang === "kn" ? "/en/kn" : "/en/en";
+    document.cookie = "googtrans=" + target + "; path=/;";
+    document.cookie = "googtrans=" + target + "; path=/; domain=" + location.hostname;
+    location.reload();
+  }
+
+  // Remember the visitor's chosen language on reload
+  window.addEventListener("load", () => {
+    const saved = localStorage.getItem("site_lang") || "en";
+    updateLangButtons(saved);
+  });
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>
