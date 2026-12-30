@@ -1596,6 +1596,36 @@
     });
 
     searchInput.addEventListener("input", renderDistricts);
+        searchInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return;
+
+      activeRegion = "All";
+      filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.region === "All");
+      });
+      renderDistricts();
+
+      const exact = districts.find(
+        (d) => d.name.toLowerCase() === q || d.hq.toLowerCase() === q
+      );
+      const firstMatch =
+        exact ||
+        districts.find(
+          (d) =>
+            d.name.toLowerCase().includes(q) ||
+            d.hq.toLowerCase().includes(q) ||
+            d.places.some((p) => p.name.toLowerCase().includes(q))
+        );
+
+      document.getElementById("districts").scrollIntoView({ behavior: "smooth" });
+      if (firstMatch) {
+        openDistrictModal(firstMatch.name);
+      }
+    });
+
     modalClose.addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", (e) => {
       if (e.target === modalBackdrop) closeModal();
