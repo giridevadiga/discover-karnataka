@@ -11,7 +11,95 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <style>
+      .featured-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .featured-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .featured-slider {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1f1a 0%, #1c3b32 100%);
+    }
+
+    .featured-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .featured-slider img.active {
+      display: block;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    .slider-btn:hover {
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .slider-btn.prev { left: 8px; }
+    .slider-btn.next { right: 8px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: var(--ka-yellow);
+      transform: scale(1.2);
+    }
+
     :root {
       --ka-yellow: #f4c430;
       --ka-red: #d32f2f;
@@ -706,12 +794,13 @@
   </footer>
 
   <script>
-    const featuredSpots = [
+       const featuredSpots = [
       {
         title: "Hampi",
         district: "Vijayanagara",
         tag: "Heritage",
         distance: "~340 km from Bengaluru",
+        images: ["hampi-1.jpg", "hampi-2.jpg", "hampi-3.jpg"],
         desc: "UNESCO World Heritage ruins of the Vijayanagara Empire set among dramatic boulder hills and the Tungabhadra River."
       },
       {
@@ -719,6 +808,7 @@
         district: "Mysuru",
         tag: "Royal City",
         distance: "~145 km from Bengaluru",
+        images: ["mysuru-1.jpg", "mysuru-2.jpg", "mysuru-3.jpg"],
         desc: "Cultural capital known for illuminated palace architecture, Chamundi Hills, Brindavan Gardens, and Dasara."
       },
       {
@@ -726,6 +816,7 @@
         district: "Kodagu",
         tag: "Hill Station",
         distance: "~250 km from Bengaluru",
+        images: ["coorg-1.jpg", "coorg-2.jpg", "coorg-3.jpg"],
         desc: "Coffee estates, misty peaks like Tadiandamol, Abbey Falls, and scenic viewpoint drives."
       },
       {
@@ -733,6 +824,7 @@
         district: "Chikkamagaluru",
         tag: "Trekking",
         distance: "~245 km from Bengaluru",
+        images: ["chikkamagaluru-1.jpg", "chikkamagaluru-2.jpg", "chikkamagaluru-3.jpg"],
         desc: "Home to Mullayanagiri peak, Baba Budangiri, Hebbe Falls, and lush Western Ghats coffee trails."
       },
       {
@@ -740,6 +832,7 @@
         district: "Shivamogga",
         tag: "Waterfalls",
         distance: "~400 km from Bengaluru",
+        images: ["jog-falls-1.jpg", "jog-falls-2.jpg", "jog-falls-3.jpg"],
         desc: "One of India's tallest plunge waterfalls along the Sharavathi River, spectacular during monsoon."
       },
       {
@@ -747,6 +840,7 @@
         district: "Uttara Kannada",
         tag: "Beaches",
         distance: "~485 km from Bengaluru",
+        images: ["gokarna-1.jpg", "gokarna-2.jpg", "gokarna-3.jpg"],
         desc: "Coastal temple town framed by Om Beach, Kudle Beach, Half Moon Beach, and scenic cliff treks."
       },
       {
@@ -754,6 +848,7 @@
         district: "Hassan",
         tag: "Malnad Escape",
         distance: "~220 km from Bengaluru",
+        images: ["sakaleshpura-1.jpg", "sakaleshpura-2.jpg", "sakaleshpura-3.jpg"],
         desc: "Rolling green hills, Manjarabad Fort, estate stays, and gateway to Bisle Ghat and trekking trails."
       },
       {
@@ -761,6 +856,7 @@
         district: "Udupi",
         tag: "Coast & Temples",
         distance: "~400 km from Bengaluru",
+        images: ["udupi-1.jpg", "udupi-2.jpg", "udupi-3.jpg"],
         desc: "Famous Sri Krishna Matha, St. Mary's Island boat trips, Kapu Lighthouse, and iconic coastal cuisine."
       }
     ];
@@ -1249,27 +1345,87 @@
 
     let activeRegion = "All";
 
-    function renderFeatured() {
+       function renderFeatured() {
       featuredGrid.innerHTML = featuredSpots
         .map(
           (spot) => `
           <article class="featured-card" data-district="${spot.district}">
-            <div>
-              <div class="tag-row">
-                <span class="pill">${spot.tag}</span>
-                <span class="pill pill-red">${spot.district}</span>
-              </div>
-              <h3>${spot.title}</h3>
-              <div class="dist-meta">${spot.distance}</div>
-              <p>${spot.desc}</p>
+            <div class="featured-slider" data-index="0">
+              ${spot.images
+                .map(
+                  (img, i) =>
+                    `<img src="${img}" alt="${spot.title} photo ${i + 1}" class="${i === 0 ? "active" : ""}" loading="lazy" />`
+                )
+                .join("")}
+              ${
+                spot.images.length > 1
+                  ? `
+                  <button class="slider-btn prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+                  <button class="slider-btn next" type="button" aria-label="Next photo">&rsaquo;</button>
+                  <div class="slider-dots">
+                    ${spot.images
+                      .map(
+                        (_, i) =>
+                          `<button class="slider-dot ${i === 0 ? "active" : ""}" type="button" data-slide="${i}" aria-label="Photo ${i + 1}"></button>`
+                      )
+                      .join("")}
+                  </div>
+                `
+                  : ""
+              }
             </div>
-            <span class="card-cta">Explore district &rarr;</span>
+            <div class="featured-body">
+              <div>
+                <div class="tag-row">
+                  <span class="pill">${spot.tag}</span>
+                  <span class="pill pill-red">${spot.district}</span>
+                </div>
+                <h3>${spot.title}</h3>
+                <div class="dist-meta">${spot.distance}</div>
+                <p>${spot.desc}</p>
+              </div>
+              <span class="card-cta">Explore district &rarr;</span>
+            </div>
           </article>
         `
         )
         .join("");
 
       featuredGrid.querySelectorAll(".featured-card").forEach((card) => {
+        const slider = card.querySelector(".featured-slider");
+        const imgs = slider.querySelectorAll("img");
+        const dots = slider.querySelectorAll(".slider-dot");
+
+        const showSlide = (idx) => {
+          const total = imgs.length;
+          const next = (idx + total) % total;
+          slider.dataset.index = next;
+          imgs.forEach((img, i) => img.classList.toggle("active", i === next));
+          dots.forEach((dot, i) => dot.classList.toggle("active", i === next));
+        };
+
+        const prevBtn = slider.querySelector(".slider-btn.prev");
+        const nextBtn = slider.querySelector(".slider-btn.next");
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showSlide(Number(slider.dataset.index) - 1);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showSlide(Number(slider.dataset.index) + 1);
+          });
+        }
+        dots.forEach((dot) => {
+          dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showSlide(Number(dot.dataset.slide));
+          });
+        });
+
         card.addEventListener("click", () => {
           openDistrictModal(card.dataset.district);
         });
