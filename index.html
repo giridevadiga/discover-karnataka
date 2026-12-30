@@ -736,6 +736,121 @@
       font-weight: 600;
       text-align: center;
     }
+.place-card, .place-item, .spot-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.place-card:hover, .place-item:hover, .spot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.place-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 28, 0.72);
+  z-index: 1200;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.place-modal-backdrop.open {
+  display: flex;
+}
+.place-modal {
+  background: #ffffff;
+  color: #1f2937;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.place-modal-header {
+  background: #23303d;
+  color: #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid #f5c542;
+}
+.place-modal-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.place-close-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.place-modal-body {
+  padding: 20px 22px;
+}
+
+.place-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.place-gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #eef2f5;
+}
+.photo-placeholder {
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.place-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.place-info-box {
+  background: #f4f7f9;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.place-info-box strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #5b6775;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.place-map-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: #23303d;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
 
   </style>
 </head>
@@ -856,6 +971,26 @@
 
     <p><strong>Discoverಕರ್ನಾಟಕ</strong> — One state, many worlds. All distances shown are approximate road estimates for trip planning.</p>
   </footer>
+<div id="placeModalBackdrop" class="place-modal-backdrop" onclick="closePlaceModal(event)">
+  <div class="place-modal" onclick="event.stopPropagation()">
+    <div class="place-modal-header">
+      <div>
+        <h3 id="pmTitle">Place Name</h3>
+        <small id="pmSubtitle" style="opacity:0.85;"></small>
+      </div>
+      <button class="place-close-btn" onclick="closePlaceModal()">&times;</button>
+    </div>
+    <div class="place-modal-body">
+      <div id="pmGallery" class="place-gallery"></div>
+      <p id="pmDescription" style="line-height:1.6;"></p>
+      <div id="pmInfoGrid" class="place-info-grid"></div>
+      <div id="pmTips" style="margin-top:12px;"></div>
+      <a id="pmMapLink" class="place-map-btn" href="#" target="_blank" rel="noopener">
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+</div>
 
   <script>
     const featuredSpots = [
@@ -1703,6 +1838,101 @@
 
     renderFeatured();
     renderDistricts();
+    const PLACE_DETAILS = {
+  // Add photos & extra details here later for any place in any district:
+  // "Sri Krishna Matha": {
+  //   photos: ["images/udupi/sri-krishna-matha-1.jpeg"],
+  //   timings: "5:00 AM – 9:00 PM",
+  //   entryFee: "Free",
+  //   timeNeeded: "1–2 hours",
+  //   tips: ["Dress modestly."]
+  // }
+};
+
+function openPlaceModal(placeName, districtName = "", category = "", distance = "", shortDesc = "") {
+  const data = PLACE_DETAILS[placeName] || {};
+
+  document.getElementById("pmTitle").textContent = placeName;
+  document.getElementById("pmSubtitle").textContent = [
+    data.district || districtName,
+    data.category || category,
+    data.distance || distance
+  ].filter(Boolean).join(" • ");
+
+  document.getElementById("pmDescription").textContent =
+    data.description || shortDesc || "Detailed travel guide coming soon.";
+
+  const gallery = document.getElementById("pmGallery");
+  const photos = data.photos || [];
+  if (photos.length > 0) {
+    gallery.className = "place-gallery";
+    gallery.innerHTML = photos.map(src =>
+      `<img src="${src}" alt="${placeName}" loading="lazy"
+            onclick="window.open('${src}', '_blank')"
+            onerror="this.style.display='none'">`
+    ).join("");
+  } else {
+    gallery.className = "";
+    gallery.innerHTML = `<div class="photo-placeholder">📷 Photos coming soon</div>`;
+  }
+
+  document.getElementById("pmInfoGrid").innerHTML = `
+    <div class="place-info-box"><strong>Timings</strong>${data.timings || "Check locally"}</div>
+    <div class="place-info-box"><strong>Entry / Fee</strong>${data.entryFee || "Check locally"}</div>
+    <div class="place-info-box"><strong>Best Time</strong>${data.bestTime || "Oct – Mar"}</div>
+    <div class="place-info-box"><strong>Time Needed</strong>${data.timeNeeded || "1–2 hours"}</div>
+  `;
+
+  const tipsEl = document.getElementById("pmTips");
+  if (data.tips && data.tips.length) {
+    tipsEl.innerHTML = `<strong>Good to Know</strong><ul>` +
+      data.tips.map(t => `<li>${t}</li>`).join("") + `</ul>`;
+  } else {
+    tipsEl.innerHTML = "";
+  }
+
+  const query = encodeURIComponent(`${placeName} ${data.district || districtName} Karnataka`);
+  document.getElementById("pmMapLink").href =
+    data.mapUrl || `https://www.google.com/maps/search/?api=1&query=${query}`;
+
+  document.getElementById("placeModalBackdrop").classList.add("open");
+}
+
+function closePlaceModal() {
+  document.getElementById("placeModalBackdrop").classList.remove("open");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePlaceModal();
+});
+
+// Auto-connect every place card in all 31 district popups
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#placeModalBackdrop") || e.target.closest("button, a")) return;
+
+  const districtModal = e.target.closest(".modal, .district-modal, .modal-content, [role='dialog']");
+  if (!districtModal) return;
+
+  const card = e.target.closest(".place-card, .place-item, .spot-card, li");
+  if (!card || !districtModal.contains(card)) return;
+
+  const districtTitleEl = districtModal.querySelector("h1, h2, .modal-title");
+  const districtName = districtTitleEl ? districtTitleEl.textContent.trim() : "";
+
+  const nameEl = card.querySelector("h3, h4, strong, .place-name");
+  const descEl = card.querySelector("p, .place-desc");
+  const badges = Array.from(card.querySelectorAll(".badge, .tag, .pill, span"));
+
+  const placeName = nameEl ? nameEl.textContent.trim() : "";
+  if (!placeName) return;
+
+  const shortDesc = descEl ? descEl.textContent.trim() : "";
+  const distance = badges[0] ? badges[0].textContent.trim() : "";
+  const category = badges[1] ? badges[1].textContent.trim() : "";
+
+  openPlaceModal(placeName, districtName, category, distance, shortDesc);
+});
+
   </script>
 </body>
 </html>
