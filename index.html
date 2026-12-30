@@ -1,1 +1,1391 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discoverಕರ್ನಾಟಕ — All 31 Districts Travel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ka-yellow: #f4c430;
+      --ka-red: #d32f2f;
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #14181f;
+      --muted: #5a6577;
+      --border: #e5e9f0;
+      --accent-dark: #0f2922;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Flag Accent Bar */
+    .flag-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--ka-yellow) 0%, var(--ka-yellow) 50%, var(--ka-red) 50%, var(--ka-red) 100%);
+    }
+
+    /* Header / Nav */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .kannada {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      color: var(--ka-red);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ka-red);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1f1a 0%, #16332b 60%, #2a1c17 100%);
+      color: #fff;
+      padding: 64px 20px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ka-yellow) 0%, var(--ka-yellow) 50%, var(--ka-red) 50%, var(--ka-red) 100%);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ka-yellow);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .kn-title {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      color: var(--ka-yellow);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 16px 20px 16px 48px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--ka-yellow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .hero-stats {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-stats strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Featured Best of Karnataka */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ka-yellow), var(--ka-red));
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(211, 47, 47, 0.35);
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #fff5d6;
+      color: #7c5800;
+    }
+
+    .pill-red {
+      background: #fdecec;
+      color: var(--ka-red);
+    }
+
+    .featured-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .featured-card .dist-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .featured-card p {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-bottom: 14px;
+    }
+
+    .card-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ka-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Region Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ka-red);
+      color: var(--ka-red);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    /* All Districts Grid */
+    .district-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .district-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .district-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--ka-yellow);
+    }
+
+    .district-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .district-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .district-card .region-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .district-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .places-preview {
+      font-size: 0.86rem;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* District Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0b1f1a 0%, #1c3b32 100%);
+      color: #fff;
+      padding: 24px 24px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 4px solid var(--ka-yellow);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--ka-red);
+    }
+
+    .modal-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      padding-right: 40px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-summary {
+      font-size: 0.96rem;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+
+    .modal-body h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .place-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .place-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfcfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .place-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .place-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .place-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tip-box {
+      margin-top: 20px;
+      background: #fff9e6;
+      border-left: 4px solid var(--ka-yellow);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #4d3800;
+    }
+
+    footer {
+      background: #0f172a;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+      border-top: 4px solid var(--ka-red);
+    }
+
+    footer strong {
+      color: var(--ka-yellow);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 46px 16px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-stripe"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <svg width="28" height="19" viewBox="0 0 28 19" aria-label="Karnataka Flag" style="border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,0.2);">
+          <rect width="28" height="9.5" fill="#F4C430" />
+          <rect y="9.5" width="28" height="9.5" fill="#D32F2F" />
+        </svg>
+        <span>Discover<span class="kannada">ಕರ್ನಾಟಕ</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#best">Best Places</a>
+        <a href="#districts">All 31 Districts</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-badge">All 31 Districts • Places & Distances</div>
+      <h1>
+        <svg width="46" height="30" viewBox="0 0 46 30" aria-label="Karnataka Flag" style="border-radius:5px; box-shadow:0 4px 12px rgba(0,0,0,0.35); flex-shrink:0;">
+          <rect width="46" height="15" fill="#F4C430" />
+          <rect y="15" width="46" height="15" fill="#D32F2F" />
+        </svg>
+        <span>Discover<span class="kn-title">ಕರ್ನಾಟಕ</span></span>
+      </h1>
+      <p>
+        Explore every district of Karnataka — from misty Western Ghats peaks and waterfalls to coastal beaches, wildlife reserves, and UNESCO heritage temples, with approximate travel distances.
+      </p>
+
+      <div class="search-box">
+        <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search any district or place (e.g., Sakaleshpura, Hampi, Gokarna, Coorg)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="hero-stats">
+        <span><strong>31</strong> Districts</span>
+        <span><strong>5</strong> Regions</span>
+        <span><strong>~120+</strong> Top Places</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Featured Best of Karnataka -->
+    <section id="best">
+      <div class="section-head">
+        <div>
+          <h2>Best of Karnataka</h2>
+          <p>Iconic destinations to start your journey — click any card to view its full district guide.</p>
+        </div>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- All 31 Districts Directory -->
+    <section id="districts">
+      <div class="section-head">
+        <div>
+          <h2>All 31 Districts</h2>
+          <p id="resultCount">Showing all 31 districts (distances from Bengaluru are approximate road estimates).</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-region="All">All Regions (31)</button>
+        <button class="filter-btn" data-region="Malnad">Malnad</button>
+        <button class="filter-btn" data-region="Coastal">Coastal</button>
+        <button class="filter-btn" data-region="Old Mysuru">Old Mysuru</button>
+        <button class="filter-btn" data-region="Kittur Karnataka">Kittur Karnataka</button>
+        <button class="filter-btn" data-region="Kalyana Karnataka">Kalyana Karnataka</button>
+      </div>
+
+      <div class="district-grid" id="districtGrid"></div>
+    </section>
+  </main>
+
+  <!-- District Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-summary" id="modalSummary"></p>
+        <h3>Top Places & Distance from District HQ</h3>
+        <div class="place-list" id="modalPlaces"></div>
+        <div class="tip-box" id="modalTip"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Discoverಕರ್ನಾಟಕ</strong> — One state, many worlds. All distances shown are approximate road estimates for trip planning.</p>
+  </footer>
+
+  <script>
+    const featuredSpots = [
+      {
+        title: "Hampi",
+        district: "Vijayanagara",
+        tag: "Heritage",
+        distance: "~340 km from Bengaluru",
+        desc: "UNESCO World Heritage ruins of the Vijayanagara Empire set among dramatic boulder hills and the Tungabhadra River."
+      },
+      {
+        title: "Mysuru Palace",
+        district: "Mysuru",
+        tag: "Royal City",
+        distance: "~145 km from Bengaluru",
+        desc: "Cultural capital known for illuminated palace architecture, Chamundi Hills, Brindavan Gardens, and Dasara."
+      },
+      {
+        title: "Coorg (Madikeri)",
+        district: "Kodagu",
+        tag: "Hill Station",
+        distance: "~250 km from Bengaluru",
+        desc: "Coffee estates, misty peaks like Tadiandamol, Abbey Falls, and scenic viewpoint drives."
+      },
+      {
+        title: "Chikkamagaluru",
+        district: "Chikkamagaluru",
+        tag: "Trekking",
+        distance: "~245 km from Bengaluru",
+        desc: "Home to Mullayanagiri peak, Baba Budangiri, Hebbe Falls, and lush Western Ghats coffee trails."
+      },
+      {
+        title: "Jog Falls",
+        district: "Shivamogga",
+        tag: "Waterfalls",
+        distance: "~400 km from Bengaluru",
+        desc: "One of India's tallest plunge waterfalls along the Sharavathi River, spectacular during monsoon."
+      },
+      {
+        title: "Gokarna",
+        district: "Uttara Kannada",
+        tag: "Beaches",
+        distance: "~485 km from Bengaluru",
+        desc: "Coastal temple town framed by Om Beach, Kudle Beach, Half Moon Beach, and scenic cliff treks."
+      },
+      {
+        title: "Sakaleshpura",
+        district: "Hassan",
+        tag: "Malnad Escape",
+        distance: "~220 km from Bengaluru",
+        desc: "Rolling green hills, Manjarabad Fort, estate stays, and gateway to Bisle Ghat and trekking trails."
+      },
+      {
+        title: "Udupi & Malpe",
+        district: "Udupi",
+        tag: "Coast & Temples",
+        distance: "~400 km from Bengaluru",
+        desc: "Famous Sri Krishna Matha, St. Mary's Island boat trips, Kapu Lighthouse, and iconic coastal cuisine."
+      }
+    ];
+
+    const districts = [
+      {
+        name: "Bagalkot",
+        hq: "Bagalkot",
+        region: "Kittur Karnataka",
+        blrDist: "~480 km",
+        bestTime: "Oct – Feb",
+        summary: "Heartland of early Chalukya rock-cut architecture, cave temples, and historic river valleys.",
+        tip: "Base yourself in Badami to easily cover Badami, Pattadakal, and Aihole in one circuit.",
+        places: [
+          { name: "Badami Cave Temples", dist: "~40 km", type: "Heritage", note: "6th-century sandstone rock-cut caves overlooking Agastya Lake." },
+          { name: "Pattadakal", dist: "~55 km", type: "UNESCO", note: "Royal Chalukya temple complex blending Nagara and Dravidian styles." },
+          { name: "Aihole", dist: "~65 km", type: "Heritage", note: "Historic temple town featuring Durga Temple and ancient shrines." },
+          { name: "Kudalasangama", dist: "~50 km", type: "Pilgrimage", note: "Sacred confluence of Krishna and Malaprabha rivers." }
+        ]
+      },
+      {
+        name: "Ballari",
+        hq: "Ballari",
+        region: "Kalyana Karnataka",
+        blrDist: "~310 km",
+        bestTime: "Oct – Feb",
+        summary: "Known for its dramatic hill fort, rocky landscapes, and rich mineral history.",
+        tip: "Early morning climbs up Ballari Fort offer the best light and cooler weather.",
+        places: [
+          { name: "Ballari Fort", dist: "0 km (City)", type: "Fort", note: "Massive hill fort built atop a granite monolith." },
+          { name: "Sandur Hills", dist: "~55 km", type: "Nature", note: "Lush valley town with Kumaraswamy Temple and scenic drives." },
+          { name: "Daroji Sloth Bear Sanctuary", dist: "~50 km", type: "Wildlife", note: "Dedicated habitat for Indian sloth bears near Hampi." },
+          { name: "Kurugodu Temple", dist: "~25 km", type: "Temple", note: "Ancient Doddabasappa shrine in a peaceful rural setting." }
+        ]
+      },
+      {
+        name: "Belagavi",
+        hq: "Belagavi",
+        region: "Kittur Karnataka",
+        blrDist: "~505 km",
+        bestTime: "Jul – Feb",
+        summary: "Northern gateway to the Western Ghats, known for forts, waterfalls, and pleasant weather.",
+        tip: "Visit Gokak Falls right after the monsoon for the fullest water flow.",
+        places: [
+          { name: "Gokak Falls", dist: "~65 km", type: "Waterfall", note: "Broad horseshoe waterfall on the Ghataprabha River with a hanging bridge." },
+          { name: "Belagavi Fort", dist: "0 km (City)", type: "Fort", note: "Historic fort housing ancient Jain basadis and Kamal Basti." },
+          { name: "Kittur Fort", dist: "~45 km", type: "Heritage", note: "Legacy fort of Rani Chennamma with a museum." },
+          { name: "Bhimagad Wildlife Sanctuary", dist: "~40 km", type: "Nature", note: "Forested Western Ghats sanctuary known for caves and trekking." }
+        ]
+      },
+      {
+        name: "Bengaluru Rural",
+        hq: "Bengaluru",
+        region: "Old Mysuru",
+        blrDist: "~35–60 km",
+        bestTime: "Sep – Feb",
+        summary: "Green outskirts of the capital offering quick weekend hills, temples, and lakeside rides.",
+        tip: "Great for early morning motorcycle or car rides to beat highway traffic.",
+        places: [
+          { name: "Devanahalli Fort", dist: "~35 km", type: "Fort", note: "18th-century stone fort and birthplace of Tipu Sultan." },
+          { name: "Makalidurga", dist: "~60 km", type: "Trek", note: "Popular sunrise hill trek overlooking a railway line and lake." },
+          { name: "Ghati Subramanya", dist: "~60 km", type: "Temple", note: "Renowned hill-side temple surrounded by calm countryside." },
+          { name: "Savanadurga (nearby border)", dist: "~50 km", type: "Trek", note: "Massive monolith hill offering panoramic views." }
+        ]
+      },
+      {
+        name: "Bengaluru Urban",
+        hq: "Bengaluru",
+        region: "Old Mysuru",
+        blrDist: "0 km",
+        bestTime: "Oct – Feb",
+        summary: "Karnataka's vibrant capital blending lush gardens, heritage landmarks, and café culture.",
+        tip: "Start sightseeing early on weekends to avoid peak city congestion.",
+        places: [
+          { name: "Lalbagh Botanical Garden", dist: "0 km (City)", type: "Park", note: "Historic garden with Glass House and ancient rock outcrop." },
+          { name: "Cubbon Park", dist: "0 km (City)", type: "Park", note: "Sprawling green heart of the city next to Vidhana Soudha." },
+          { name: "Bannerghatta Biological Park", dist: "~22 km", type: "Wildlife", note: "Safari park, zoo, and butterfly conservatory." },
+          { name: "ISKCON Temple", dist: "~8 km", type: "Temple", note: "Architectural landmark perched on Hare Krishna Hill." }
+        ]
+      },
+      {
+        name: "Bidar",
+        hq: "Bidar",
+        region: "Kalyana Karnataka",
+        blrDist: "~690 km",
+        bestTime: "Oct – Feb",
+        summary: "Northernmost district celebrated for Bahmani forts, Bidriware craft, and Sikh heritage.",
+        tip: "Pick up authentic Bidri silver-inlay handicrafts from local artisans near the fort.",
+        places: [
+          { name: "Bidar Fort", dist: "0 km (City)", type: "Fort", note: "Grand 15th-century fort with Rangin Mahal and Solah Khamba Mosque." },
+          { name: "Guru Nanak Jhira Sahib", dist: "~2 km", type: "Pilgrimage", note: "Prominent Gurudwara featuring a natural freshwater spring." },
+          { name: "Bahmani Tombs (Ashtoor)", dist: "~4 km", type: "Heritage", note: "Domed royal mausoleums set in quiet open grounds." },
+          { name: "Papanash Shiva Temple", dist: "~3 km", type: "Temple", note: "Serene temple beside a natural spring and pond." }
+        ]
+      },
+      {
+        name: "Chamarajanagar",
+        hq: "Chamarajanagar",
+        region: "Old Mysuru",
+        blrDist: "~180 km",
+        bestTime: "Oct – Mar",
+        summary: "Forested southern frontier connecting Bandipur, BR Hills, and MM Hills.",
+        tip: "Book wildlife safaris in advance during weekends and holiday seasons.",
+        places: [
+          { name: "Bandipur National Park", dist: "~55 km", type: "Wildlife", note: "Renowned tiger reserve along the Mysuru–Ooty highway." },
+          { name: "BR Hills (K Gudi)", dist: "~40 km", type: "Forest", note: "Misty hill range linking the Western and Eastern Ghats." },
+          { name: "Himavad Gopalaswamy Betta", dist: "~65 km", type: "Peak", note: "Highest peak in Bandipur known for mist and temple views." },
+          { name: "Male Mahadeshwara Hills", dist: "~80 km", type: "Pilgrimage", note: "Sacred hilltop shrine surrounded by dense forest roads." }
+        ]
+      },
+      {
+        name: "Chikkaballapur",
+        hq: "Chikkaballapur",
+        region: "Old Mysuru",
+        blrDist: "~60 km",
+        bestTime: "Sep – Feb",
+        summary: "Easy sunrise getaway from Bengaluru featuring misty hills, forts, and viewpoints.",
+        tip: "Weekday mornings are much quieter at Nandi Hills than weekends.",
+        places: [
+          { name: "Nandi Hills", dist: "~18 km", type: "Viewpoint", note: "Iconic sunrise hill station with Tipu's Drop and cloud vistas." },
+          { name: "Skandagiri", dist: "~8 km", type: "Trek", note: "Scenic dawn trek above a sea of clouds (permit required)." },
+          { name: "Bhoga Nandeeshwara Temple", dist: "~10 km", type: "Temple", note: "Ornate Chola-era temple complex at the foot of Nandi Hills." },
+          { name: "Gudibande Fort", dist: "~35 km", type: "Fort", note: "Seven-tiered hill fort with rainwater harvesting ponds." }
+        ]
+      },
+      {
+        name: "Chikkamagaluru",
+        hq: "Chikkamagaluru",
+        region: "Malnad",
+        blrDist: "~245 km",
+        bestTime: "Sep – Mar",
+        summary: "Karnataka's coffee land with its highest peaks, forest waterfalls, and scenic ghat roads.",
+        tip: "Start early for Mullayanagiri and Baba Budangiri to avoid afternoon fog and traffic.",
+        places: [
+          { name: "Mullayanagiri Peak", dist: "~22 km", type: "Peak", note: "Highest peak in Karnataka with sweeping Western Ghats views." },
+          { name: "Baba Budangiri", dist: "~32 km", type: "Hills", note: "High-altitude ridge known for mist, caves, and mountain drives." },
+          { name: "Hebbe Falls", dist: "~65 km", type: "Waterfall", note: "Two-tiered forest waterfall usually accessed by 4x4 jeep." },
+          { name: "Z Point / Kemmangundi", dist: "~60 km", type: "Viewpoint", note: "Hill station offering ridge treks and sunset views." }
+        ]
+      },
+      {
+        name: "Chitradurga",
+        hq: "Chitradurga",
+        region: "Old Mysuru",
+        blrDist: "~200 km",
+        bestTime: "Oct – Feb",
+        summary: "Land of massive boulder forts, windmill ridges, and storied warrior legends.",
+        tip: "Hire a local guide at the fort to hear the history of Onake Obavva and the seven walls.",
+        places: [
+          { name: "Chitradurga Fort", dist: "0 km (City)", type: "Fort", note: "Sprawling seven-walled granite fort with lakes and shrines." },
+          { name: "Chandravalli Caves", dist: "~4 km", type: "Caves", note: "Archaeological valley with subterranean rock chambers." },
+          { name: "Jogimatti Forest", dist: "~10 km", type: "Nature", note: "Windy hilltop forest reserve ideal for short nature drives." },
+          { name: "Vani Vilas Sagar Dam", dist: "~45 km", type: "Dam", note: "Oldest dam in the state surrounded by scenic blue waters." }
+        ]
+      },
+      {
+        name: "Dakshina Kannada",
+        hq: "Mangaluru",
+        region: "Coastal",
+        blrDist: "~350 km",
+        bestTime: "Oct – Feb",
+        summary: "Vibrant coastal hub blending Arabian Sea beaches, historic temples, and Tulu Nadu food.",
+        tip: "Try local Mangalorean seafood, Neer Dosa, and Goli Baje on your visit.",
+        places: [
+          { name: "Panambur & Tannirbhavi Beach", dist: "~10 km", type: "Beach", note: "Popular sunset beaches with ferry and road access." },
+          { name: "Dharmasthala", dist: "~75 km", type: "Pilgrimage", note: "Major temple town nestled near the Western Ghats foothills." },
+          { name: "Kukke Subramanya", dist: "~105 km", type: "Pilgrimage", note: "Revered temple town beside Kumara Parvatha peak." },
+          { name: "Moodabidri (1000 Pillar Temple)", dist: "~35 km", type: "Heritage", note: "Famous Jain basadi showcasing intricate stone pillars." }
+        ]
+      },
+      {
+        name: "Davanagere",
+        hq: "Davanagere",
+        region: "Kittur Karnataka",
+        blrDist: "~265 km",
+        bestTime: "Oct – Feb",
+        summary: "Central Karnataka town famous for crispy Benne Dosa, historic temples, and serene lakes.",
+        tip: "A great highway stopover between Bengaluru and Hubballi/Gokarna.",
+        places: [
+          { name: "Santhebennur Pushkarani", dist: "~38 km", type: "Heritage", note: "Monumental stepped temple pond surrounded by pavilions." },
+          { name: "Kondajji Forest & Lake", dist: "~15 km", type: "Nature", note: "Quiet picnic forest and trekking zone near town." },
+          { name: "Harihareshwara Temple", dist: "~16 km", type: "Temple", note: "13th-century Hoysala temple on the Tungabhadra riverbank." },
+          { name: "Kunduvada Kere", dist: "~4 km", type: "Lake", note: "Popular sunrise and sunset walking lake." }
+        ]
+      },
+      {
+        name: "Dharwad",
+        hq: "Dharwad / Hubballi",
+        region: "Kittur Karnataka",
+        blrDist: "~430 km",
+        bestTime: "Oct – Feb",
+        summary: "Cultural and educational twin-city hub of North Karnataka, famous for Dharwad Pedha.",
+        tip: "Pair a stop at Unkal Lake with authentic local Jolada Rotti meals.",
+        places: [
+          { name: "Unkal Lake", dist: "~18 km", type: "Lake", note: "Expansive sunset lake featuring a central Swami Vivekananda statue." },
+          { name: "Chandramouleshwara Temple", dist: "~20 km", type: "Temple", note: "900-year-old Chalukya shrine known for fine carvings." },
+          { name: "Nrupatunga Betta", dist: "~22 km", type: "Viewpoint", note: "Hilltop park offering panoramic views of Hubballi." },
+          { name: "Sadhanakeri Park", dist: "~3 km", type: "Park", note: "Peaceful lakeside garden dedicated to poet Da. Ra. Bendre." }
+        ]
+      },
+      {
+        name: "Gadag",
+        hq: "Gadag",
+        region: "Kittur Karnataka",
+        blrDist: "~420 km",
+        bestTime: "Oct – Feb",
+        summary: "Quiet heritage district packed with ornate Western Chalukya temples and hilltop greenery.",
+        tip: "Lakkundi is only a short drive away and holds some of Karnataka's finest stone carvings.",
+        places: [
+          { name: "Lakkundi", dist: "~12 km", type: "Heritage", note: "Ancient village dotted with finely carved temples and stepwells." },
+          { name: "Trikuteshwara Temple", dist: "0 km (City)", type: "Temple", note: "Chalukya-era shrine famous for its twin temples and Saraswati shrine." },
+          { name: "Kappatagudda Hills", dist: "~25 km", type: "Hills", note: "Scenic windmill-dotted hill range and wildlife reserve." },
+          { name: "Dambal Dodda Basappa", dist: "~24 km", type: "Temple", note: "Unique star-shaped Chalukya temple." }
+        ]
+      },
+      {
+        name: "Hassan",
+        hq: "Hassan",
+        region: "Malnad",
+        blrDist: "~185 km",
+        bestTime: "Sep – Mar",
+        summary: "Combines world-famous Hoysala architecture in Belur–Halebidu with Sakaleshpura's misty hills.",
+        tip: "Combine Belur and Halebidu in the morning, then head toward Sakaleshpura for sunset views.",
+        places: [
+          { name: "Sakaleshpura & Manjarabad Fort", dist: "~40 km", type: "Hills & Fort", note: "Star-shaped hill fort and gateway to Bisle Ghat and estate stays." },
+          { name: "Belur Chennakeshava Temple", dist: "~38 km", type: "UNESCO", note: "Masterpiece of Hoysala stone sculpture and architecture." },
+          { name: "Halebidu Hoysaleswara Temple", dist: "~30 km", type: "UNESCO", note: "Twin-shrined temple covered in intricate carvings." },
+          { name: "Shravanabelagola", dist: "~50 km", type: "Heritage", note: "Monolithic 57-ft Bahubali statue atop Vindhyagiri Hill." }
+        ]
+      },
+      {
+        name: "Haveri",
+        hq: "Haveri",
+        region: "Kittur Karnataka",
+        blrDist: "~335 km",
+        bestTime: "Oct – Feb",
+        summary: "Known for Byadagi chillies, historic river temples, and birding reserves.",
+        tip: "Great stopover along NH 48 if driving toward coastal Karnataka or Goa.",
+        places: [
+          { name: "Ranebennur Blackbuck Sanctuary", dist: "~35 km", type: "Wildlife", note: "Scrub-forest habitat home to blackbucks and great Indian bustard zones." },
+          { name: "Bankapura Peacock Sanctuary", dist: "~22 km", type: "Wildlife", note: "Historic fort grounds sheltering hundreds of peacocks." },
+          { name: "Siddeshwara Temple", dist: "0 km (City)", type: "Temple", note: "12th-century Chalukya temple with ornate ceiling carvings." },
+          { name: "Galageshwara Temple", dist: "~32 km", type: "Temple", note: "Scenic temple at the confluence of Varada and Tungabhadra rivers." }
+        ]
+      },
+      {
+        name: "Kalaburagi",
+        hq: "Kalaburagi",
+        region: "Kalyana Karnataka",
+        blrDist: "~615 km",
+        bestTime: "Oct – Feb",
+        summary: "Historic center of the Bahmani Sultanate with towering domes, forts, and Buddhist stupas.",
+        tip: "Carry sun protection and water as daytime temperatures can stay warm even in winter.",
+        places: [
+          { name: "Gulbarga Fort", dist: "0 km (City)", type: "Fort", note: "Fortress featuring the massive Jama Masjid with unique arched domes." },
+          { name: "Khwaja Banda Nawaz Dargah", dist: "~3 km", type: "Heritage", note: "Major Sufi shrine showcasing Indo-Islamic architecture." },
+          { name: "Sannati & Kanaganahalli", dist: "~60 km", type: "Archaeology", note: "Ancient Buddhist stupa site along the Bhima River." },
+          { name: "Buddha Vihar", dist: "~7 km", type: "Monument", note: "Peaceful white-domed meditation center and stupa." }
+        ]
+      },
+      {
+        name: "Kodagu",
+        hq: "Madikeri",
+        region: "Malnad",
+        blrDist: "~250 km",
+        bestTime: "Oct – Mar",
+        summary: "Misty coffee country famed for trekking peaks, rivers, waterfalls, and Kodava hospitality.",
+        tip: "Mornings are best for Mandalpatti and Raja's Seat before mist rolls in thickly.",
+        places: [
+          { name: "Abbey Falls", dist: "~8 km", type: "Waterfall", note: "Scenic cascade tucked inside private coffee and spice plantations." },
+          { name: "Mandalpatti Viewpoint", dist: "~20 km", type: "Viewpoint", note: "Dramatic ridge viewpoint best reached by 4x4 jeep." },
+          { name: "Raja's Seat", dist: "0 km (Madikeri)", type: "Viewpoint", note: "Classic hillside garden known for golden sunset views." },
+          { name: "Talacauvery & Bhagamandala", dist: "~45 km", type: "Pilgrimage", note: "Sacred origin of the Kaveri River amid Brahmagiri Hills." }
+        ]
+      },
+      {
+        name: "Kolar",
+        hq: "Kolar",
+        region: "Old Mysuru",
+        blrDist: "~70 km",
+        bestTime: "Oct – Feb",
+        summary: "Eastern gateway known for ancient temples, granite hills, and historic gold fields.",
+        tip: "Ideal for a half-day sunrise ride combined with Kotilingeshwara or Antaragange.",
+        places: [
+          { name: "Antaragange", dist: "~4 km", type: "Trek & Caves", note: "Granite hill range famous for volcanic boulder cave exploration." },
+          { name: "Kotilingeshwara", dist: "~32 km", type: "Temple", note: "Temple complex housing millions of Shiva lingas and a 108-ft linga." },
+          { name: "Kolar Gold Fields (KGF)", dist: "~28 km", type: "Heritage", note: "Historic colonial mining town with vintage bungalows and shafts." },
+          { name: "Kolaramma Temple", dist: "0 km (City)", type: "Temple", note: "Thousand-year-old Chola-era temple in Kolar town." }
+        ]
+      },
+      {
+        name: "Koppal",
+        hq: "Koppal",
+        region: "Kalyana Karnataka",
+        blrDist: "~365 km",
+        bestTime: "Oct – Feb",
+        summary: "Right next to Hampi, offering dramatic boulder peaks, ancient temples, and river views.",
+        tip: "Anegundi is quieter than Hampi and offers incredible sunrise vistas from Anjanadri.",
+        places: [
+          { name: "Anjanadri Hill (Kishkindha)", dist: "~55 km", type: "Viewpoint", note: "Hilltop Hanuman temple reached by ~575 steps with panoramic views." },
+          { name: "Anegundi", dist: "~50 km", type: "Heritage", note: "Historic river village with forts, rice fields, and coracle rides." },
+          { name: "Mahadeva Temple, Itagi", dist: "~20 km", type: "Temple", note: "Celebrated 12th-century Chalukya temple known for fine sculpture." },
+          { name: "Koppal Fort", dist: "0 km (City)", type: "Fort", note: "Hilltop fort overlooking boulder plains and town." }
+        ]
+      },
+      {
+        name: "Mandya",
+        hq: "Mandya",
+        region: "Old Mysuru",
+        blrDist: "~100 km",
+        bestTime: "Sep – Feb",
+        summary: "Lush sugarcane belt dotted with Kaveri river islands, bird sanctuaries, and waterfalls.",
+        tip: "Ranganathittu is an easy morning detour along the Mysuru highway.",
+        places: [
+          { name: "Shivanasamudra Falls", dist: "~55 km", type: "Waterfall", note: "Twin segmented waterfalls — Gaganachukki and Bharachukki." },
+          { name: "Ranganathittu Bird Sanctuary", dist: "~32 km", type: "Wildlife", note: "Riverine island sanctuary great for boat-based birdwatching." },
+          { name: "Srirangapatna", dist: "~28 km", type: "Heritage", note: "Historic island town with Ranganathaswamy Temple and Tipu's fort." },
+          { name: "KRS Dam & Brindavan Gardens", dist: "~40 km", type: "Garden", note: "Illuminated terraced gardens and musical fountain." }
+        ]
+      },
+      {
+        name: "Mysuru",
+        hq: "Mysuru",
+        region: "Old Mysuru",
+        blrDist: "~145 km",
+        bestTime: "Oct – Mar",
+        summary: "Royal heritage city celebrated for grand palaces, clean avenues, yoga, and Dasara festivities.",
+        tip: "Visit Mysuru Palace on Sunday evening or during Dasara to see it fully illuminated.",
+        places: [
+          { name: "Mysuru Palace", dist: "0 km (City)", type: "Palace", note: "Iconic Indo-Saracenic royal residence with grand darbar halls." },
+          { name: "Chamundi Hills", dist: "~13 km", type: "Temple & View", note: "Hilltop temple overlooking the city skyline and giant Nandi." },
+          { name: "Mysuru Zoo", dist: "~2 km", type: "Wildlife", note: "One of India's oldest and best-kept zoological gardens." },
+          { name: "St. Philomena's Cathedral", dist: "~3 km", type: "Heritage", note: "Towering Neo-Gothic church inspired by Cologne Cathedral." }
+        ]
+      },
+      {
+        name: "Raichur",
+        hq: "Raichur",
+        region: "Kalyana Karnataka",
+        blrDist: "~410 km",
+        bestTime: "Oct – Feb",
+        summary: "Historic doab between the Krishna and Tungabhadra rivers featuring ancient hill forts.",
+        tip: "Explore Raichur Fort in the late afternoon for cooler breezes and sunset views.",
+        places: [
+          { name: "Raichur Fort", dist: "0 km (City)", type: "Fort", note: "13th-century fort known for its massive interlocking stone walls." },
+          { name: "Maski Archaeological Site", dist: "~80 km", type: "Heritage", note: "Site of an Ashokan rock edict bearing the emperor's name." },
+          { name: "Gabbur", dist: "~35 km", type: "Temple", note: "Quiet heritage village with dozens of ancient temples and stepwells." },
+          { name: "Aam Talab", dist: "~2 km", type: "Lake", note: "Peaceful town lake ideal for evening walks." }
+        ]
+      },
+      {
+        name: "Ramanagara",
+        hq: "Ramanagara",
+        region: "Old Mysuru",
+        blrDist: "~50 km",
+        bestTime: "Sep – Feb",
+        summary: "Famous for rocky trekking hills, silk markets, and Sholay's filming location.",
+        tip: "Start treks early before midday heat reflects off the granite boulders.",
+        places: [
+          { name: "Ramadevara Betta", dist: "~6 km", type: "Trek", note: "Famous granite hill and vulture sanctuary from the film Sholay." },
+          { name: "Channapatna Toy Town", dist: "~12 km", type: "Craft", note: "Renowned for colorful wooden lacquerware toys." },
+          { name: "Kanva Reservoir", dist: "~14 km", type: "Lake", note: "Calm scenic reservoir surrounded by green hills." },
+          { name: "Mekedatu & Sangama", dist: "~55 km", type: "Nature", note: "Deep rocky river gorge where Arkavathi meets Kaveri." }
+        ]
+      },
+      {
+        name: "Shivamogga",
+        hq: "Shivamogga",
+        region: "Malnad",
+        blrDist: "~300 km",
+        bestTime: "Jul – Feb",
+        summary: "Gateway to the Malnad region with India's dramatic waterfalls, rainforests, and forts.",
+        tip: "Agumbe rainforest roads are magical during monsoon but carry rain gear and drive cautiously.",
+        places: [
+          { name: "Jog Falls", dist: "~105 km", type: "Waterfall", note: "Spectacular four-stream plunge waterfall on the Sharavathi River." },
+          { name: "Agumbe", dist: "~90 km", type: "Rainforest", note: "Cloudy Western Ghats village known for sunset points and treks." },
+          { name: "Kodachadri Peak", dist: "~115 km", type: "Trek", note: "High Western Ghats peak overlooking the Arabian Sea on clear days." },
+          { name: "Kavaledurga Fort", dist: "~80 km", type: "Fort", note: "Ruined three-walled hill fort wrapped in thick forest." }
+        ]
+      },
+      {
+        name: "Tumakuru",
+        hq: "Tumakuru",
+        region: "Old Mysuru",
+        blrDist: "~70 km",
+        bestTime: "Oct – Feb",
+        summary: "Accessible hill-fort district with monolith treks, birdlife, and sacred hill shrines.",
+        tip: "Madhugiri Fort is steep — wear grippy shoes and carry plenty of water.",
+        places: [
+          { name: "Madhugiri Fort", dist: "~43 km", type: "Trek & Fort", note: "One of Asia's largest monolith hills with dramatic fort walls." },
+          { name: "Devarayanadurga", dist: "~16 km", type: "Hills", note: "Forest hill station with Yoga and Bhoga Narasimha temples." },
+          { name: "Pavagada Fort", dist: "~100 km", type: "Fort", note: "Historic hill fort rising steeply above the plains." },
+          { name: "Siddaganga Mutt", dist: "~5 km", type: "Pilgrimage", note: "Prominent spiritual and educational center on a scenic hill." }
+        ]
+      },
+      {
+        name: "Udupi",
+        hq: "Udupi",
+        region: "Coastal",
+        blrDist: "~400 km",
+        bestTime: "Oct – Mar",
+        summary: "Beloved temple and beach district famed for islands, lighthouses, and Udupi cuisine.",
+        tip: "Catch the morning ferry from Malpe to St. Mary's Island to beat the midday sun.",
+        places: [
+          { name: "Sri Krishna Matha", dist: "0 km (City)", type: "Temple", note: "Revered 13th-century temple famous for the Kanakana Kindi window." },
+          { name: "Malpe Beach & St. Mary's Island", dist: "~6 km", type: "Beach & Island", note: "Busy coastal beach with ferry access to hexagonal basalt rocks." },
+          { name: "Kapu Lighthouse Beach", dist: "~13 km", type: "Beach", note: "Climb the historic lighthouse for sweeping coastline views." },
+          { name: "Kundapura & Maravanthe", dist: "~40–55 km", type: "Coastal Drive", note: "Iconic highway stretch with the sea on one side and river on the other." }
+        ]
+      },
+      {
+        name: "Uttara Kannada",
+        hq: "Karwar",
+        region: "Coastal",
+        blrDist: "~485–520 km",
+        bestTime: "Oct – Mar",
+        summary: "Karnataka's wildest coastal and forest district — beaches, river rafting, and towering cliffs.",
+        tip: "Combine Gokarna, Murudeshwara, and Dandeli over a 3–4 day road trip.",
+        places: [
+          { name: "Gokarna (Om & Kudle Beach)", dist: "~58 km", type: "Beach", note: "Scenic coastal town with temple streets and beach-to-beach treks." },
+          { name: "Murudeshwara", dist: "~125 km", type: "Temple & Sea", note: "Towering Shiva statue and rajagopura overlooking the Arabian Sea." },
+          { name: "Dandeli", dist: "~115 km", type: "Adventure", note: "Kali River white-water rafting, jungle stays, and wildlife." },
+          { name: "Yana Rocks", dist: "~95 km", type: "Nature", note: "Dramatic black crystalline limestone spires inside dense forest." }
+        ]
+      },
+      {
+        name: "Vijayanagara",
+        hq: "Hosapete",
+        region: "Kalyana Karnataka",
+        blrDist: "~340 km",
+        bestTime: "Oct – Feb",
+        summary: "Carved out around Hampi and the Tungabhadra Dam — Karnataka's crown jewel of heritage.",
+        tip: "Rent a bicycle or scooter in Hampi to comfortably cover both the Sacred and Royal centers.",
+        places: [
+          { name: "Vittala Temple (Stone Chariot)", dist: "~16 km", type: "UNESCO", note: "Iconic stone chariot and musical pillars of Hampi." },
+          { name: "Virupaksha Temple", dist: "~13 km", type: "Temple", note: "Active historic temple anchoring the Hampi bazaar." },
+          { name: "Matanga Hill", dist: "~14 km", type: "Viewpoint", note: "Top sunrise and sunset panorama over the ruined empire." },
+          { name: "Tungabhadra Dam", dist: "~5 km", type: "Dam", note: "Expansive reservoir with gardens and evening lights." }
+        ]
+      },
+      {
+        name: "Vijayapura",
+        hq: "Vijayapura",
+        region: "Kittur Karnataka",
+        blrDist: "~530 km",
+        bestTime: "Oct – Feb",
+        summary: "Famed for Adil Shahi monuments, colossal domes, and whispering acoustics.",
+        tip: "Test the famous echo inside the whispering gallery of Gol Gumbaz early in the morning.",
+        places: [
+          { name: "Gol Gumbaz", dist: "0 km (City)", type: "Monument", note: "Mausoleum housing one of the world's largest unsupported domes." },
+          { name: "Ibrahim Rauza", dist: "~3 km", type: "Heritage", note: "Graceful symmetrical tomb and mosque set in lush gardens." },
+          { name: "Bara Kaman", dist: "~2 km", type: "Heritage", note: "Unfinished twelve-arched royal mausoleum." },
+          { name: "Almatti Dam", dist: "~65 km", type: "Dam", note: "Major Krishna River dam surrounded by landscaped rock gardens." }
+        ]
+      },
+      {
+        name: "Yadgir",
+        hq: "Yadgir",
+        region: "Kalyana Karnataka",
+        blrDist: "~550 km",
+        bestTime: "Oct – Feb",
+        summary: "Quiet northern district known for hilltop forts, river islands, and ancient shrines.",
+        tip: "Visit Yadgir Fort around sunset for sweeping views over the surrounding plains.",
+        places: [
+          { name: "Yadgir Fort", dist: "0 km (City)", type: "Fort", note: "Hilltop granite fort built by the Yadavas and later fortified." },
+          { name: "Shorapur (Surpur) Fort", dist: "~52 km", type: "Heritage", note: "Historic fort and Taylor's Manzil overlooking rocky hills." },
+          { name: "Chintanalli Gavisiddeshwara", dist: "~18 km", type: "Pilgrimage", note: "Peaceful temple set amid boulder outcrops." },
+          { name: "Dab Dabi Falls", dist: "~38 km", type: "Waterfall", note: "Seasonal waterfall nestled in the hills during monsoon." }
+        ]
+      }
+    ];
+
+    const featuredGrid = document.getElementById("featuredGrid");
+    const districtGrid = document.getElementById("districtGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const resultCount = document.getElementById("resultCount");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalPlaces = document.getElementById("modalPlaces");
+    const modalTip = document.getElementById("modalTip");
+
+    let activeRegion = "All";
+
+    function renderFeatured() {
+      featuredGrid.innerHTML = featuredSpots
+        .map(
+          (spot) => `
+          <article class="featured-card" data-district="${spot.district}">
+            <div>
+              <div class="tag-row">
+                <span class="pill">${spot.tag}</span>
+                <span class="pill pill-red">${spot.district}</span>
+              </div>
+              <h3>${spot.title}</h3>
+              <div class="dist-meta">${spot.distance}</div>
+              <p>${spot.desc}</p>
+            </div>
+            <span class="card-cta">Explore district &rarr;</span>
+          </article>
+        `
+        )
+        .join("");
+
+      featuredGrid.querySelectorAll(".featured-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          openDistrictModal(card.dataset.district);
+        });
+      });
+    }
+
+    function renderDistricts() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = districts.filter((d) => {
+        const matchesRegion = activeRegion === "All" || d.region === activeRegion;
+        if (!matchesRegion) return false;
+        if (!q) return true;
+        const inName = d.name.toLowerCase().includes(q) || d.hq.toLowerCase().includes(q);
+        const inRegion = d.region.toLowerCase().includes(q);
+        const inPlaces = d.places.some(
+          (p) => p.name.toLowerCase().includes(q) || p.type.toLowerCase().includes(q)
+        );
+        return inName || inRegion || inPlaces;
+      });
+
+      resultCount.textContent = `Showing ${filtered.length} of ${districts.length} districts (distances from Bengaluru are approximate road estimates).`;
+
+      if (filtered.length === 0) {
+        districtGrid.innerHTML = `<div class="empty-state">No districts or places matched "<strong>${q}</strong>". Try searching for Hampi, Sakaleshpura, Gokarna, or Coorg.</div>`;
+        return;
+      }
+
+      districtGrid.innerHTML = filtered
+        .map(
+          (d) => `
+          <article class="district-card" data-district="${d.name}">
+            <div class="district-card-top">
+              <h3>${d.name}</h3>
+              <span class="region-label">${d.region}</span>
+            </div>
+            <div class="district-info">
+              <span><strong>From BLR:</strong> ${d.blrDist}</span>
+              <span><strong>Best:</strong> ${d.bestTime}</span>
+            </div>
+            <div class="places-preview">
+              <strong>Top places:</strong> ${d.places.map((p) => p.name).join(" • ")}
+            </div>
+            <span class="card-cta">View places & distances &rarr;</span>
+          </article>
+        `
+        )
+        .join("");
+
+      districtGrid.querySelectorAll(".district-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          openDistrictModal(card.dataset.district);
+        });
+      });
+    }
+
+    function openDistrictModal(districtName) {
+      const d = districts.find((item) => item.name === districtName);
+      if (!d) return;
+
+      modalTitle.textContent = d.name;
+      modalMeta.innerHTML = `
+        <span><strong>Region:</strong> ${d.region}</span>
+        <span><strong>HQ:</strong> ${d.hq}</span>
+        <span><strong>From Bengaluru:</strong> ${d.blrDist}</span>
+        <span><strong>Best time:</strong> ${d.bestTime}</span>
+      `;
+      modalSummary.textContent = d.summary;
+
+      modalPlaces.innerHTML = d.places
+        .map(
+          (p) => `
+          <div class="place-item">
+            <div>
+              <h4>${p.name}</h4>
+              <p>${p.note}</p>
+            </div>
+            <div class="place-badges">
+              <span class="pill">${p.dist}</span>
+              <span class="pill pill-red">${p.type}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      modalTip.innerHTML = `<strong>Traveler Tip:</strong> ${d.tip}`;
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeRegion = btn.dataset.region;
+      renderDistricts();
+    });
+
+    searchInput.addEventListener("input", renderDistricts);
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderFeatured();
+    renderDistricts();
+  </script>
+</body>
+</html>
