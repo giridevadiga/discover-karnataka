@@ -891,6 +891,50 @@
 body {
   top: 0px !important;
 }
+/* Bigger navbar word + flag alignment */
+.brand-logo-wave,
+header .logo,
+header a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.9rem !important;   /* Makes "Discoverಕರ್ನಾಟಕ" noticeably bigger */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+
+/* Keep the Kannada part bold and balanced */
+header .logo span,
+header a:first-child span {
+  font-size: 1em;
+}
+
+/* Slightly taller flag & pole to match the bigger word */
+.ka-flag-fly {
+  width: 38px;
+  height: 24px;
+}
+.ka-flag-pole::before {
+  height: 32px;
+}
+
+/* Prevent overflow on smaller phone screens */
+@media (max-width: 600px) {
+  .brand-logo-wave,
+  header .logo,
+  header a:first-child {
+    font-size: 1.35rem !important;
+    gap: 8px;
+  }
+  .ka-flag-fly {
+    width: 28px;
+    height: 18px;
+  }
+  .ka-flag-pole::before {
+    height: 24px;
+  }
+}
 
   </style>
 </head>
